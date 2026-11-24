@@ -1,3 +1,6 @@
 Timestamp,Disease,Plant,Confidence (%),Healthy
 2026-06-20 12:47:54,Cercospora Leaf Spot,Corn,98.24,No
 2026-06-20 12:50:52,Powdery Mildew,Squash,98.25,No
+2026-11-24 20:47:20,Cercospora Leaf Spot,Corn,99.33,No
+2026-11-24 21:07:51,Healthy,Corn,52.89,Yes
+2026-11-24 21:15:25,Powdery Mildew,Squash,57.22,No

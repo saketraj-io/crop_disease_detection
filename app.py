@@ -1,11 +1,3 @@
-"""
-app.py  –  AgriGuard AI · Crop Disease Detection
-Author  : Saket Raj
-Course  : B.Tech AIML
-College : BMS College of Engineering
-Run     : streamlit run app.py
-"""
-
 import streamlit as st
 import plotly.express as px
 import plotly.graph_objects as go
@@ -61,6 +53,7 @@ html, body, [class*="css"] { font-family: 'Inter', sans-serif !important; }
 h1 { color: #4ade80 !important; font-weight: 800 !important; }
 h2 { color: #86efac !important; font-weight: 700 !important; }
 h3 { color: #bbf7d0 !important; font-weight: 600 !important; }
+h4 { color: #d1fae5 !important; }
 p, li, label { color: #a3d9b1 !important; }
 
 /* ── Metric cards ── */
@@ -136,7 +129,7 @@ with st.sidebar:
     app_mode = st.radio(
         "Navigate",
         ["🏠 Home", "🔍 Disease Detection", "📊 Dashboard",
-         "📜 Prediction History", "📖 About Project"],
+         "📜 Prediction History"],
         index=0,
     )
     st.markdown("---")
@@ -501,98 +494,3 @@ elif app_mode == "📜 Prediction History":
             file_name="agriguard_prediction_history.csv",
             mime="text/csv",
         )
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# PAGE 5 – ABOUT PROJECT
-# ─────────────────────────────────────────────────────────────────────────────
-elif app_mode == "📖 About Project":
-
-    st.markdown("# 📖 About This Project")
-    st.markdown("---")
-
-    st.markdown("### 👨‍💻 Developer")
-    a1, a2 = st.columns([1, 3])
-    with a1:
-        st.metric("Student", "Saket Raj")
-    with a2:
-        st.info(
-            "**Saket Raj** · B.Tech AIML  \n"
-            "BMS College of Engineering  \n"
-            "Mini-Project · 2024–2025"
-        )
-
-    st.markdown("---")
-    st.markdown("### 🌐 Project Overview")
-    st.markdown(
-        "**AgriGuard AI** is an end-to-end deep learning system for automated plant disease "
-        "detection from leaf images. It uses a custom 16-layer CNN trained on the PlantVillage "
-        "dataset to classify 38 disease conditions with **98.7% validation accuracy**."
-    )
-
-    st.markdown("---")
-
-    with st.expander("🛠️ Tech Stack"):
-        c1, c2 = st.columns(2)
-        with c1:
-            st.markdown("""
-| Component | Technology |
-|---|---|
-| Language | Python 3.13 |
-| Deep Learning | TensorFlow 2.21 / Keras |
-| Image Processing | PIL / NumPy |
-| Web Interface | Streamlit 1.57 |
-""")
-        with c2:
-            st.markdown("""
-| Component | Technology |
-|---|---|
-| Data Handling | Pandas 3.x |
-| Visualisation | Plotly 6.x |
-| Storage | CSV (flat file) |
-| Model Format | .keras |
-""")
-
-    with st.expander("🧠 CNN Architecture"):
-        st.code("""
-Input (128×128×3)
-  Conv2D(32)  → ReLU → MaxPool(2×2)
-  Conv2D(64)  → ReLU → MaxPool(2×2)
-  Conv2D(128) → ReLU → MaxPool(2×2)
-  Conv2D(256) → ReLU → MaxPool(2×2)
-  Flatten
-  Dense(512, ReLU) + Dropout(0.5)
-  Dense(38, Softmax)  ← Output
-
-Optimiser : Adam (lr=0.0001)
-Loss      : Categorical Cross-Entropy
-Epochs    : 50  |  Batch : 32
-Val. Acc  : 98.7%
-""", language="text")
-
-    with st.expander("📊 Dataset"):
-        st.markdown("""
-| Attribute | Details |
-|---|---|
-| Source | PlantVillage (Penn State / Kaggle) |
-| Total Images | 87,000+ |
-| Classes | 38 (26 diseases + 12 healthy) |
-| Training | 70,295 images (80%) |
-| Validation | 17,572 images (20%) |
-| Augmentation | Flip, Rotation, Zoom, Brightness |
-""")
-
-    with st.expander("🔭 Future Scope"):
-        st.markdown("""
-1. Transfer Learning (EfficientNet-B4) for higher accuracy  
-2. Grad-CAM heatmaps to visualise predictions  
-3. TensorFlow Lite build for offline Android use  
-4. Hindi / Kannada multilingual interface for rural farmers  
-5. Expand to rice, wheat, sugarcane, and cotton diseases  
-""")
-
-    st.markdown("---")
-    st.caption(
-        "© 2024–2025 AgriGuard AI · B.Tech AIML Mini-Project · "
-        "BMS College of Engineering · Built with TensorFlow & Streamlit"
-    )
